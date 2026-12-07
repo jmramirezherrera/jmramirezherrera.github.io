@@ -35,7 +35,7 @@ function AboutMe() {
           </Typography>
         </Stack>
         <img
-          src="/src/assets/chema.jpeg"
+          src="/images/chema.jpeg"
           alt="Profile Image"
           style={{ maxWidth: '40%', height: 'fit-content' }}
         />
