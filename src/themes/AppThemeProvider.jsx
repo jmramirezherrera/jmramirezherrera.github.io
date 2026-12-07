@@ -170,7 +170,7 @@ function AppThemeProvider({ children }) {
         MuiCssBaseline: {
           styleOverrides: {
             body: {
-              // ---CSS BODY--- \\
+              backgroundColor: '#fff',
             },
           },
         },
