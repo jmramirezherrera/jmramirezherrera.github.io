@@ -1,1 +1,8 @@
-/* global style */
+img,
+iframe {
+  max-width: 100%;
+}
+
+iframe {
+  display: block;
+}

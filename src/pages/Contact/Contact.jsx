@@ -9,14 +9,18 @@ function Contact() {
         component="div"
         sx={{ color: 'black', textAlign: 'center', fontWeight: 'light' }}
         my={2}
-        mt={18}
+        mt={{ xs: 14, sm: 18 }}
       >
         DIRECCIÓN DE CINE/GUIÓN
       </Typography>
       <Typography
         variant="h4"
         component="div"
-        sx={{ color: 'black', textAlign: 'center', fontWeight: 'light' }}
+        sx={{
+          color: 'black',
+          textAlign: 'center',
+          fontWeight: 'light',
+        }}
       >
         (+34) 639 77 10 79
       </Typography>
@@ -27,7 +31,12 @@ function Contact() {
         <Typography
           variant="h4"
           component="div"
-          sx={{ color: 'black', textAlign: 'center', fontWeight: 'light' }}
+          sx={{
+            color: 'black',
+            textAlign: 'center',
+            fontWeight: 'light',
+            overflowWrap: 'anywhere',
+          }}
         >
           josemramirezherrera@gmail.com
         </Typography>

@@ -11,7 +11,7 @@ const Item = styled(Paper)(({ image, isPoster }) => ({
   backgroundImage: image ? `url(${image})` : 'none',
   backgroundSize: 'cover',
   backgroundPosition: isPoster ? 'bottom' : 'center',
-  minHeight: '300px',
+  height: '100%',
   width: '100%',
   borderRadius: '0px',
   boxShadow: 'none',
@@ -22,6 +22,15 @@ const Item = styled(Paper)(({ image, isPoster }) => ({
       justifyContent: 'center',
       alignItems: 'center',
       transition: 'opacity 0.3s ease-in-out',
+      opacity: 1,
+    },
+  },
+  '@media (hover: none)': {
+    '& .item-hover': {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
       opacity: 1,
     },
   },
@@ -54,14 +63,14 @@ function Projects({ projects }) {
           <Grid
             container
             spacing={{ xs: 2, md: 3 }}
-            columns={{ xs: 2, sm: 8, md: 12 }}
+            columns={{ xs: 12, sm: 12, md: 12 }}
             sx={{ justifyContent: 'center' }}
           >
             {projects?.map((project, index) => (
               <Grid
                 key={index}
-                size={{ xs: 6 }}
-                sx={{ position: 'relative', minHeight: '300px' }}
+                size={{ xs: 12, sm: 6 }}
+                sx={{ position: 'relative', aspectRatio: '16 / 9' }}
               >
                 <a
                   href={`/projects/${project?.id}`}

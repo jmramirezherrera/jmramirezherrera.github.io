@@ -4,10 +4,10 @@ import { Typography, Stack, Container } from '@mui/material';
 function Home() {
   return (
     <Container sx={{ py: 2, position: 'relative' }}>
-      <Stack gap={1} my={2} mt={14} mb={4}>
+      <Stack gap={1} my={2} mt={{ xs: 14, sm: 14 }} mb={4}>
         <iframe
           width="100%"
-          height="620"
+          style={{ aspectRatio: '16 / 9', height: 'auto', maxHeight: '620px' }}
           src="https://www.youtube.com/embed/l-bAQQcx0zI?si=IHcuZijbtFCBNpWC"
           title="YouTube video player"
           frameborder="0"

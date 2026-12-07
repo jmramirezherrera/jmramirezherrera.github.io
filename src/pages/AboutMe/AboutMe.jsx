@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, Stack, Container } from '@mui/material';
+import { Box, Typography, Stack, Container } from '@mui/material';
 
 function AboutMe() {
   return (
@@ -7,10 +7,10 @@ function AboutMe() {
       <Stack
         gap={1}
         my={2}
-        mt={18}
-        sx={{ display: 'flex', flexDirection: 'row' }}
+        mt={{ xs: 14, sm: 18 }}
+        sx={{ flexDirection: { xs: 'column', md: 'row' } }}
       >
-        <Stack gap={1} sx={{ maxWidth: '60%' }}>
+        <Stack gap={1} sx={{ maxWidth: { xs: '100%', md: '60%' } }}>
           <Typography variant="h3" sx={{ fontWeight: 'light' }}>
             Guionista y director andaluz. Licenciado en Comunicación Audiovisual
             por la Universidad de Sevilla. Tras casi una década de experiencia
@@ -34,10 +34,16 @@ function AboutMe() {
             dirigiendo y desarrollando mis propios proyectos.
           </Typography>
         </Stack>
-        <img
+        <Box
+          component="img"
           src="/images/chema.jpeg"
           alt="Profile Image"
-          style={{ maxWidth: '40%', height: 'fit-content' }}
+          sx={{
+            width: { xs: '100%', md: '40%' },
+            maxWidth: '100%',
+            height: 'auto',
+            alignSelf: 'center',
+          }}
         />
       </Stack>
     </Container>

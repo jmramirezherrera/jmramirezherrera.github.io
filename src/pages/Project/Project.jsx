@@ -12,26 +12,37 @@ function Project({ project }) {
         position: 'relative',
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 14,
+        mt: 14,
       }}
     >
       <h1
         style={{
           textAlign: 'center',
           lineHeight: '1.1',
-          fontSize: '90px',
+          fontSize: 'clamp(2rem, 8vw, 5.625rem)',
           margin: 0,
           marginTop: '24px',
+          overflowWrap: 'anywhere',
         }}
       >
         {project?.name}
       </h1>
-      <p style={{ fontSize: '32px', margin: 0 }}>{project?.category}</p>
+      <p style={{ fontSize: 'clamp(1.25rem, 4vw, 2rem)', margin: 0 }}>
+        {project?.category}
+      </p>
       {project?.description && (
-        <p style={{ fontSize: '24px', margin: 0 }}>{project?.description}</p>
+        <p style={{ fontSize: 'clamp(1rem, 3vw, 1.5rem)', margin: 0 }}>
+          {project?.description}
+        </p>
       )}
       {project?.year && (
-        <p style={{ fontSize: '24px', margin: 0, color: 'rgb(76, 71, 71)' }}>
+        <p
+          style={{
+            fontSize: 'clamp(1rem, 3vw, 1.5rem)',
+            margin: 0,
+            color: 'rgb(76, 71, 71)',
+          }}
+        >
           {project?.year}
         </p>
       )}
@@ -50,14 +61,17 @@ function Project({ project }) {
             key={index}
             src={prize}
             alt={`${project?.name} - Premio ${index + 1}`}
-            style={{ maxWidth: '20%', height: 'fit-content' }}
+            style={{
+              maxWidth: 'clamp(100px, 20%, 180px)',
+              height: 'fit-content',
+            }}
           />
         ))}
       </Container>
       {project?.video && (
         <iframe
           width="100%"
-          height="620"
+          style={{ aspectRatio: '16 / 9', height: 'auto', maxHeight: '620px' }}
           src={project?.video}
           title="YouTube video player"
           frameborder="0"
@@ -72,16 +86,16 @@ function Project({ project }) {
             <Grid
               container
               spacing={{ xs: 2, md: 2 }}
-              columns={{ xs: 2, sm: 8, md: 12 }}
+              columns={{ xs: 12, sm: 12, md: 12 }}
               sx={{ justifyContent: 'center' }}
             >
               {project?.images.map((image, index) => (
-                <Grid key={index} size={{ xs: 6 }}>
+                <Grid key={index} size={{ xs: 12, sm: 6 }}>
                   <img
                     key={index}
                     src={image}
                     alt={`${project?.name} - ${index + 1}`}
-                    style={{ maxWidth: '100%' }}
+                    style={{ display: 'block', width: '100%', height: 'auto' }}
                   />
                 </Grid>
               ))}
