@@ -171,6 +171,7 @@ function AppThemeProvider({ children }) {
           styleOverrides: {
             body: {
               backgroundColor: '#fff',
+              color: '#000',
             },
           },
         },
